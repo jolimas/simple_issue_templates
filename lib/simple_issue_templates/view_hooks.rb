@@ -32,10 +32,12 @@ module SimpleIssueTemplates
                            style: 'width: 100%; max-width: 300px;' })
             end +
             content_tag(:script, raw("
-              // Auto-apply first template on page load
+              // Auto-apply first template on page load, but keep a description that is already there
+              // (sent in the URL, or typed before a validation error).
               document.addEventListener('DOMContentLoaded', function() {
                 const templateSelect = document.getElementById('issue_template_id');
-                if (templateSelect && templateSelect.value) {
+                const description = document.getElementById('issue_description');
+                if (templateSelect && templateSelect.value && !(description && description.value.trim())) {
                   applyIssueTemplate(templateSelect.value);
                 }
               });
